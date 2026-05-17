@@ -6,7 +6,7 @@
 - Increase Android's minimum SDK version to 23. ([#3283](https://github.com/coil-kt/coil/pull/3283))
 - Add fast WebP size extraction on JS/WASM to avoid falling back to a full Skia decode. ([#3341](https://github.com/coil-kt/coil/pull/3341))
 - Fix `CacheStrategy` implementations being unable to refresh cached failure responses (e.g. expired cached `404` responses). ([#3401](https://github.com/coil-kt/coil/pull/3401))
-- Update compile SDK to 36.
+- Update compile SDK to 37.
 - Update Kotlin to 2.3.21.
 - Update Compose to 1.11.0-beta03.
 - Update Okio to 3.17.0.

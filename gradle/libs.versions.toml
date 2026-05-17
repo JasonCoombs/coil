@@ -1,39 +1,39 @@
 [versions]
-android-gradle-plugin = "9.2.1"
-androidx-activity = "1.10.1"
+android-gradle-plugin = "9.3.0-alpha05"
+androidx-activity = "1.13.0"
 androidx-benchmark = "1.5.0-alpha06"
-androidx-lifecycle = "2.9.4"
+androidx-lifecycle = "2.11.0-beta01"
 androidx-tracing-perfetto = "1.0.1"
 atomicfu = "0.32.1"
-coroutines = "1.10.2"
+coroutines = "1.11.0"
 dokka = "2.2.0"
-jetbrains-compose = "1.11.0-rc01"
-jetbrains-compose-material3 = "1.9.0"
+kmp-compose-runtime = "1.12.0-alpha01+dev4114"
+kmp-compose-material3 = "1.12.0-alpha01+dev4114"
 jetbrains-compose-material-icons-extended = "1.7.3"
-kotlin = "2.3.21"
+kotlin = "2.4.0-Beta2"
 ktlint = "1.8.0"
 ktor2 = "2.3.13"
-ktor3 = "3.1.0"
-lint = "32.2.1"
-okhttp = "4.12.0"
+ktor3 = "3.4.3"
+lint = "32.3.0-alpha05"
+okhttp = "5.3.2"
 okio = "3.17.0"
 paparazzi = "2.0.0-alpha04"
 roborazzi = "1.60.0"
-skiko = "0.144.6"
+skiko = "0.148.0"
 
 [plugins]
 baselineProfile = { id = "androidx.baselineprofile", version.ref = "androidx-benchmark" }
 baselineProfileConsumer = { id = "androidx.baselineprofile.consumer", version.ref = "androidx-benchmark" }
 poko = "dev.drewhamilton.poko:0.22.1"
 screenshot = "com.android.compose.screenshot:0.0.1-alpha14"
-spotless = "com.diffplug.spotless:8.4.0"
+spotless = "com.diffplug.spotless:8.5.0"
 
 [libraries]
 gradlePlugin-android = { module = "com.android.tools.build:gradle", version.ref = "android-gradle-plugin" }
 gradlePlugin-atomicFu = { module = "org.jetbrains.kotlinx:atomicfu-gradle-plugin", version.ref = "atomicfu" }
 gradlePlugin-composeCompiler = { module = "org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin", version.ref = "kotlin" }
 gradlePlugin-dokka = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokka" }
-gradlePlugin-jetbrainsCompose = { module = "org.jetbrains.compose:compose-gradle-plugin", version.ref = "jetbrains-compose" }
+gradlePlugin-jetbrainsCompose = { module = "org.jetbrains.compose:compose-gradle-plugin", version.ref = "kmp-compose-runtime" }
 gradlePlugin-kotlin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 gradlePlugin-mavenPublish = "com.vanniktech:gradle-maven-publish-plugin:0.36.0"
 gradlePlugin-paparazzi = { module = "app.cash.paparazzi:paparazzi-gradle-plugin", version.ref = "paparazzi" }
@@ -47,7 +47,7 @@ androidx-benchmark-macro = { module = "androidx.benchmark:benchmark-macro-junit4
 androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
 androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 androidx-constraintlayout = "androidx.constraintlayout:constraintlayout:2.2.1"
-androidx-core = "androidx.core:core-ktx:1.16.0"
+androidx-core = "androidx.core:core-ktx:1.18.0"
 androidx-exifinterface = "androidx.exifinterface:exifinterface:1.4.2"
 androidx-lifecycle-runtime = { module = "androidx.lifecycle:lifecycle-runtime", version.ref = "androidx-lifecycle" }
 androidx-lifecycle-viewmodel = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "androidx-lifecycle" }
@@ -68,14 +68,14 @@ coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-androi
 coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 
-compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "jetbrains-compose" }
-compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "jetbrains-compose" }
+compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "kmp-compose-runtime" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "kmp-compose-runtime" }
 compose-material-icons-extended = { module = "org.jetbrains.compose.material:material-icons-extended", version.ref = "jetbrains-compose-material-icons-extended" }
-compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "jetbrains-compose-material3" }
-compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "jetbrains-compose" }
-compose-ui-test-junit4 = { module = "org.jetbrains.compose.ui:ui-test-junit4", version.ref = "jetbrains-compose" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "kmp-compose-material3" }
+compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "kmp-compose-runtime" }
+compose-ui-test-junit4 = { module = "org.jetbrains.compose.ui:ui-test-junit4", version.ref = "kmp-compose-runtime" }
 
-google-material = "com.google.android.material:material:1.13.0"
+google-material = "com.google.android.material:material:1.14.0"
 google-drawablepainter = "com.google.accompanist:accompanist-drawablepainter:0.37.3"
 
 junit = "junit:junit:4.13.2"

@@ -12,6 +12,7 @@ import com.vanniktech.maven.publish.JavadocJar.Dokka
 import com.vanniktech.maven.publish.KotlinMultiplatform
 import com.vanniktech.maven.publish.MavenPublishBaseExtension
 import org.gradle.api.Project
+import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.gradle.kotlin.dsl.apply
 import org.gradle.kotlin.dsl.configure
@@ -126,6 +127,19 @@ fun Project.multiplatformAndroidLibrary(
 ) {
     configureKotlinMultiplatform()
     configureKotlinCompile()
+
+    // Workaround for https://github.com/JetBrains/compose-multiplatform/issues/4404
+    plugins.withId("org.jetbrains.compose") {
+        tasks.configureEach {
+            if (javaClass.name.startsWith("org.jetbrains.compose.resources.CopyResourcesToAndroidAssetsTask")) {
+                val getOutputDirectory = javaClass.getMethod("getOutputDirectory")
+                val outputDirectory = getOutputDirectory.invoke(this) as DirectoryProperty
+                if (!outputDirectory.isPresent) {
+                    outputDirectory.set(layout.buildDirectory.dir("intermediates/compose/resources/$name"))
+                }
+            }
+        }
+    }
 
     plugins.withId("org.jetbrains.kotlin.multiplatform") {
         extensions.configure<KotlinMultiplatformExtension> {

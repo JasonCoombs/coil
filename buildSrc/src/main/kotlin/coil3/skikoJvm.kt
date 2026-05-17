@@ -17,7 +17,7 @@ fun Project.composeDesktopCurrentOsDependency(): String {
     val composeVersion = extensions
         .getByType(VersionCatalogsExtension::class.java)
         .named("libs")
-        .findVersion("jetbrains-compose")
+        .findVersion("kmp-compose-runtime")
         .get()
         .requiredVersion
     return "org.jetbrains.compose.desktop:desktop-jvm-${jvmNativeTarget()}:$composeVersion"

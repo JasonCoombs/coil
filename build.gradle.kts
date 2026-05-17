@@ -9,8 +9,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.jetbrains.kotlin.gradle.dsl.abi.AbiValidationExtension
-import org.jetbrains.kotlin.gradle.dsl.abi.AbiValidationMultiplatformExtension
-import org.jetbrains.kotlin.gradle.dsl.abi.AbiValidationVariantSpec
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
@@ -54,11 +52,6 @@ dependencies {
 }
 
 allprojects {
-    repositories {
-        google()
-        mavenCentral()
-    }
-
     // Necessary to publish to Maven.
     group = groupId
     version = versionName
@@ -128,6 +121,9 @@ allprojects {
             if (requested.group == "org.jetbrains.kotlinx" && requested.name == "atomicfu") {
                 useVersion(libs.versions.atomicfu.get())
             }
+            if (requested.group == "org.jetbrains.skiko") {
+                useVersion(libs.versions.skiko.get())
+            }
         }
     }
 
@@ -151,20 +147,12 @@ fun Project.configureAbiValidation() {
     afterEvaluate {
         val kotlinExtension = extensions.findByType<KotlinProjectExtension>() ?: return@afterEvaluate
 
-        fun AbiValidationVariantSpec.configureVariant() = filters {
-            exclude {
-                annotatedWith.add("coil3.annotation.InternalCoilApi")
-            }
-        }
-
-        // Unfortunately the 'enabled' property doesn't share a common interface.
         kotlinExtension.extensions.findByType<AbiValidationExtension>()?.apply {
-            enabled.set(true)
-            configureVariant()
-        }
-        kotlinExtension.extensions.findByType<AbiValidationMultiplatformExtension>()?.apply {
-            enabled.set(true)
-            configureVariant()
+            filters {
+                exclude {
+                    annotatedWith.add("coil3.annotation.InternalCoilApi")
+                }
+            }
         }
     }
 }
